@@ -24,13 +24,16 @@
   var label = element('div', 'progressLabel', progress);
   var config = window.WKAL_PAGE || {};
   if (config.version) {
-    document.title = 'WebKit Autoloader v' + config.version + ' by PLK' +
+    document.title = 'Gplat Autoloader v' + config.version +
       (config.buildTime ? ' (built ' + config.buildTime + ')' : '');
   }
   var footer = element('div', 'footer', document.body);
-  element('div', 'buildInfo', footer, 'WebKit Autoloader' +
-    (config.version ? ' v' + config.version : '') + ' by PLK' +
+  element('div', 'buildInfo', footer, 'Gplat Autoloader' +
+    (config.version ? ' v' + config.version : '') +
     (config.buildTime ? ' (built ' + config.buildTime + ')' : ''));
+  element('div', 'gplatAddress', footer, 'گیم سنتر جی‌پلات — پاکدشت، بلوار آموزش و پرورش، پلاک ۲۵۵');
+  var warn = element('div', 'gplatWarning', footer, 'هشدار: کپی‌خور کردن کنسول ممکن است به کنسول آسیب برساند و مسئولیت آن بر عهده کاربر است.');
+  warn.className = 'gplat-warning';
   var source = element('div', 'sourceInfo', footer, 'This project is free and open source: ');
   var link = element('a', 'sourceLink', source, 'github.com/itsPLK/ps5-webkit-autoloader');
   link.href = 'https://github.com/itsPLK/ps5-webkit-autoloader';

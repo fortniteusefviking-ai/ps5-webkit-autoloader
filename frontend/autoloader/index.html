@@ -4,10 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>WebKit Autoloader v[[VERSION_PLACEHOLDER]] by PLK (built [[BUILD_TIME_PLACEHOLDER]])</title>
+  <title>Gplat Autoloader v[[VERSION_PLACEHOLDER]] (built [[BUILD_TIME_PLACEHOLDER]])</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <div id="gplatBrand" style="text-align:center;margin:1.25rem 0 0.5rem;">
+    <svg width="110" height="110" viewBox="0 0 1024 1024" style="filter:drop-shadow(0 0 10px rgba(255,157,31,0.6));" aria-hidden="true">
+      <defs>
+        <linearGradient id="gplatBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffd37a"/>
+          <stop offset="45%" stop-color="#ff9d1f"/>
+          <stop offset="100%" stop-color="#e8720a"/>
+        </linearGradient>
+      </defs>
+      <text x="512" y="470" text-anchor="middle" font-family="'Brush Script MT','Segoe Script','Comic Sans MS',cursive" font-size="200" font-style="italic" font-weight="700" fill="url(#gplatBrandGrad)">Gplat</text>
+      <text x="512" y="590" text-anchor="middle" font-family="'IRANSans','Vazirmatn','Tahoma',Arial,sans-serif" font-size="60" font-weight="700" fill="#ffe6c2">گیم سنتر جی پلات</text>
+      <line x1="382" y1="630" x2="642" y2="630" stroke="url(#gplatBrandGrad)" stroke-width="3"/>
+      <text x="512" y="700" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="600" letter-spacing="2" fill="#ffb24d">Gplat Autoloader</text>
+    </svg>
+  </div>
   <div id="console"></div>
   <div id="hud">
     <div id="hud-addr" style="display: none;"></div>
@@ -25,7 +40,7 @@
       ELFLDR_ELF: "shared/[[ELFLDR_FILENAME]]"
     };
     window.STANDALONE = {
-      title: "WebKit Autoloader v[[VERSION_PLACEHOLDER]] by PLK (built [[BUILD_TIME_PLACEHOLDER]])",
+      title: "Gplat Autoloader v[[VERSION_PLACEHOLDER]] (built [[BUILD_TIME_PLACEHOLDER]])",
       modular: true,
       payloads: [
         { name: "autoloader.js", url: "payloads/autoloader.js", args: ["[[PAYLOAD_ELF_FILENAME]]"] }
