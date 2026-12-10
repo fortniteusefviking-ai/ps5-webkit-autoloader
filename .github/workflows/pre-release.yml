@@ -3,11 +3,11 @@ name: Pre-Release On-Demand
 on:
   workflow_dispatch:
     inputs:
-      branch:
+      branch: 
         description: 'Branch to build from'
         type: string
         required: false
-        default: dev
+        default: main
       custom_version:
         description: 'Optional version suffix appended to the base version (e.g. cache-test -> 0.2.2-cache-test). Leave empty for auto 0.2.2-pre-<githash>.'
         type: string
