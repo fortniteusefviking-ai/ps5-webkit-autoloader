@@ -1,3 +1,14 @@
+:root {
+  --bg: #0c0900;
+  --bg2: #050505;
+  --tx: #ffb81c;
+  --tx2: #ffd24d;
+  --line: #3a2f10;
+  --accent1: #ffd37a;
+  --accent2: #ff9d1f;
+  --accent3: #e8720a;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -11,39 +22,68 @@ body {
 }
 
 body {
-  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  background: #000000;
-  background: -webkit-linear-gradient(180deg, #050505 0%, #000000 100%);
+  font-family: Tahoma, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  background: -webkit-linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
   color: #ffe6c2;
   min-height: 100%;
   overflow: hidden;
 }
 
-#footer {
+/* Fixed top brand bar — out of document flow on purpose, so it never pushes
+   the loader box down into the footer. */
+#gplatBrand {
   position: fixed;
-  bottom: 12px;
-  left: 50%;
-  -webkit-transform: translateX(-50%);
-  transform: translateX(-50%);
-  font-size: 0.75rem;
-  color: #c98a3f;
-  line-height: 1.5;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  gap: 0.6rem;
+  height: 76px;
+  background: -webkit-linear-gradient(180deg, #140d05 0%, #0c0900 100%);
+  background: linear-gradient(180deg, #140d05 0%, #0c0900 100%);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+#gplatBrandText {
   text-align: center;
-  z-index: 20;
+  line-height: 1.15;
 }
 
-#footer .gplat-warning {
-  color: #ff9d1f;
+#gplatBrandEn {
+  font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
+  font-style: italic;
+  font-size: 1.6rem;
   font-weight: 700;
+  color: var(--tx2);
+  -webkit-text-shadow: 0 0 10px rgba(255, 184, 28, 0.5);
+  text-shadow: 0 0 10px rgba(255, 184, 28, 0.5);
 }
 
+#gplatBrandFa {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tx);
+  margin-top: 1px;
+}
 
-
-/* Loader UI: centered */
+/* Loader UI: centered, with room reserved top/bottom for the fixed bars */
 #loader {
   position: relative;
   z-index: 10;
   height: 100%;
+  padding-top: 92px;
+  padding-bottom: 195px;
   display: -webkit-box;
   display: -webkit-flex;
   display: flex;
@@ -57,24 +97,26 @@ body {
   -webkit-box-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  background: #000000;
-  background: -webkit-linear-gradient(180deg, #050505 0%, #000000 100%);
+  background: var(--bg);
+  background: -webkit-linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
 }
 
-
+/* Log box: kept intentionally small per request — legibility of this box
+   matters far less than the header/footer/warning being clear. */
 #logWrapper {
   width: 82%;
-  height: 72%;
   max-width: 1220px;
+  height: 30%;
+  max-height: 220px;
   background: #0a0a0a;
-  border: 1px solid #ff9d1f;
-  box-shadow: 0 0 14px rgba(255, 157, 31, 0.35);
+  border: 1px solid var(--line);
+  box-shadow: 0 0 10px rgba(255, 184, 28, 0.2);
   border-radius: 10px;
   overflow-y: auto;
   font-family: "SFMono-Regular", Menlo, Monaco, "Cascadia Mono", monospace;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  padding: 1rem 1.25rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  padding: 0.6rem 0.8rem;
 }
 
 #console {
@@ -85,7 +127,7 @@ body {
 
 #console .log-line {
   white-space: pre-wrap;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 
 #console .log-info, #console .log-setup, #console .log-star, #console .log-log, #console .log-cyan {
@@ -108,11 +150,11 @@ body {
   position: relative;
   width: 82%;
   max-width: 1220px;
-  height: 3rem;
-  margin-top: 1.75rem;
+  height: 2.6rem;
+  margin-top: 1rem;
   background: #140d05;
-  border: 1px solid #ff9d1f;
-  box-shadow: 0 0 14px rgba(255, 157, 31, 0.35);
+  border: 1px solid var(--tx);
+  box-shadow: 0 0 10px rgba(255, 184, 28, 0.25);
   border-radius: 10px;
   overflow: hidden;
 }
@@ -123,8 +165,8 @@ body {
   left: 0;
   height: 100%;
   width: 0%;
-  background: #ff9d1f;
-  background: -webkit-linear-gradient(90deg, #e8720a 0%, #ffd37a 100%);
+  background: var(--tx);
+  background: -webkit-linear-gradient(90deg, var(--accent3) 0%, var(--tx2) 100%);
   -webkit-transition: width 0.5s ease-in-out;
   transition: width 0.5s ease-in-out;
 }
@@ -144,10 +186,10 @@ body {
   -webkit-box-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 600;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  color: #1a0e00;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.15);
   z-index: 1;
   pointer-events: none;
 }
@@ -165,14 +207,103 @@ body {
 #logWrapper, #progressContainer { -webkit-flex-shrink: 0; flex-shrink: 0; }
 #progressContainer[data-state="error"] #progressBar { background: #b91c1c; }
 #progressContainer[data-state="done"] #progressBar { background: #15803d; }
-#footer { width: 92%; }
+
+/* Footer: fixed at the very bottom, out of flow (same reasoning as the
+   header). Address is large and legible; the warning reads as an alert. */
+#footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: -webkit-linear-gradient(0deg, #0c0900 55%, rgba(12, 9, 0, 0) 100%);
+  background: linear-gradient(0deg, #0c0900 55%, rgba(12, 9, 0, 0) 100%);
+  padding: 0.6rem 1rem 0.7rem;
+  width: 100%;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--tx);
+  line-height: 1.5;
+}
+
 #footer a { color: inherit; text-decoration: none; }
+
+#buildInfo {
+  font-size: 0.68rem;
+  color: #8a6a2e;
+  margin-bottom: 0.3rem;
+}
+
+#gplatDescription {
+  font-size: 0.78rem;
+  color: #d8b06a;
+  max-width: 560px;
+  margin: 0 auto 0.5rem;
+  line-height: 1.6;
+}
+
+/* Warning rendered as an actual alert box, placed right under the progress
+   bar (inside #loader) instead of buried at the bottom of the footer. */
+.gplat-warning {
+  display: block;
+  width: 82%;
+  max-width: 560px;
+  margin: 1rem auto 0;
+  background: #1a1203;
+  border: 1px solid var(--tx);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--accent2);
+  box-shadow: 0 0 10px rgba(255, 184, 28, 0.25);
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+/* Address and Instagram each get their own bordered box in the footer. */
+.gplat-box {
+  display: block;
+  max-width: 560px;
+  margin: 0 auto 0.5rem;
+  background: #140d05;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+}
+
+#gplatAddress {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--tx2);
+}
+
+#gplatInstagram {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tx);
+}
+
+#sourceInfo {
+  font-size: 0.62rem;
+  color: #6b522a;
+  opacity: 0.85;
+}
+
 @media (max-width: 600px) {
+  #gplatBrand { height: 64px; }
+  #gplatBrandMark { width: 36px; height: 36px; }
+  #gplatBrandEn { font-size: 0.95rem; }
+  #gplatBrandFa { font-size: 0.7rem; }
+  #loader { padding-top: 80px; padding-bottom: 205px; }
   #logWrapper, #progressContainer { width: 92%; }
-  #logWrapper { height: 65%; font-size: 0.85rem; padding: 0.75rem; }
-  #progressContainer { margin-top: 1rem; }
-  #progressLabel { font-size: 0.85rem; padding: 0 0.5rem; text-align: center; }
-  #footer { font-size: 0.65rem; }
+  #logWrapper { height: 24%; max-height: 150px; font-size: 0.7rem; padding: 0.5rem; }
+  #progressContainer { margin-top: 0.75rem; }
+  #progressLabel { font-size: 0.75rem; padding: 0 0.5rem; text-align: center; }
+  #footer { font-size: 0.68rem; padding: 0.5rem 0.75rem 0.6rem; }
+  #gplatAddress { font-size: 0.92rem; }
+  #gplatDescription, .gplat-warning { font-size: 0.7rem; }
 }
 
 /* Optional grouped payload log section */
@@ -220,7 +351,7 @@ body {
   top: 14px;
   right: 18px;
   background: rgba(10, 10, 10, 0.88);
-  border: 1px solid #ff9d1f;
+  border: 1px solid var(--tx);
   border-radius: 6px;
   padding: 6px 12px;
   z-index: 1000;
@@ -228,13 +359,13 @@ body {
   text-align: right;
   line-height: 1.4;
   pointer-events: none;
-  box-shadow: 0 0 10px rgba(255, 157, 31, 0.4);
+  box-shadow: 0 0 10px rgba(255, 184, 28, 0.35);
 }
 #hud-addr {
   display: none !important;
 }
 #hud-fw {
-  color: #ffb24d;
+  color: var(--tx2);
   font-weight: 600;
   letter-spacing: 0.3px;
 }

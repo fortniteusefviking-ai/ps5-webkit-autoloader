@@ -22,6 +22,8 @@
   progress.setAttribute('aria-valuemax', '100');
   var bar = element('div', 'progressBar', progress);
   var label = element('div', 'progressLabel', progress);
+  var warn = element('div', 'gplatWarning', loader, '⚠ هشدار: کپی‌خور کردن کنسول ممکن است به کنسول آسیب برساند و مسئولیت آن بر عهده کاربر است.');
+  warn.className = 'gplat-warning';
   var config = window.WKAL_PAGE || {};
   if (config.version) {
     document.title = 'Gplat Autoloader v' + config.version +
@@ -31,9 +33,11 @@
   element('div', 'buildInfo', footer, 'Gplat Autoloader' +
     (config.version ? ' v' + config.version : '') +
     (config.buildTime ? ' (built ' + config.buildTime + ')' : ''));
-  element('div', 'gplatAddress', footer, 'گیم سنتر جی‌پلات — پاکدشت، بلوار آموزش و پرورش، پلاک ۲۵۵');
-  var warn = element('div', 'gplatWarning', footer, 'هشدار: کپی‌خور کردن کنسول ممکن است به کنسول آسیب برساند و مسئولیت آن بر عهده کاربر است.');
-  warn.className = 'gplat-warning';
+  element('div', 'gplatDescription', footer, 'این ابزار به‌صورت خودکار جیلبریک و payload مورد نظر شما را روی کنسول اجرا می‌کند؛ کافی‌ست تا پایان فرایند منتظر بمانید.');
+  var addrBox = element('div', 'gplatAddress', footer, 'گیم سنتر جی‌پلات — پاکدشت، بلوار آموزش و پرورش، پلاک ۲۵۵ — ۰۹۱۰۸۶۸۳۵۵۹');
+  addrBox.className = 'gplat-box';
+  var igBox = element('div', 'gplatInstagram', footer, '📷 @Gplat_GC');
+  igBox.className = 'gplat-box';
   var source = element('div', 'sourceInfo', footer, 'This project is free and open source: ');
   var link = element('a', 'sourceLink', source, 'github.com/itsPLK/ps5-webkit-autoloader');
   link.href = 'https://github.com/itsPLK/ps5-webkit-autoloader';
