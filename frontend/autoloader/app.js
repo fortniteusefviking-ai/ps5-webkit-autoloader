@@ -95,8 +95,6 @@
     }
   }
 
-  // Observe the native log instead of replacing writeLog or the module APIs.
-  // Process only changed lines, including in-place stage updates.
   var observer = new MutationObserver(function (records) {
     var changed = [];
     function remember(node) {
